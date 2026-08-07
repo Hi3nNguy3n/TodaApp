@@ -1,0 +1,396 @@
+<?xml version="1.0" ?>
+<hierarchy rotation="0">
+	
+  
+	<node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.sec.android.app.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,509][59,795]" drawing-order="0" hint="" display-id="0">
+		
+    
+		<node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.sec.android.app.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,509][59,795]" drawing-order="1" hint="" display-id="0">
+			
+      
+			<node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="com.sec.android.app.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,509][59,795]" drawing-order="2" hint="" display-id="0">
+				
+        
+				<node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.sec.android.app.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,509][59,795]" drawing-order="1" hint="" display-id="0">
+					
+          
+					<node index="0" text="" resource-id="com.sec.android.app.launcher:id/trigger_layout_container" class="android.widget.RelativeLayout" package="com.sec.android.app.launcher" content-desc="Bảng ở cạnh" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,509][59,795]" drawing-order="3" hint="" display-id="0">
+						
+            
+						<node index="0" text="" resource-id="com.sec.android.app.launcher:id/trigger_layout" class="android.widget.FrameLayout" package="com.sec.android.app.launcher" content-desc="Bảng ở cạnh" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,509][20,795]" drawing-order="1" hint="" display-id="0">
+							
+              
+							<node index="0" text="" resource-id="com.sec.android.app.launcher:id/default_trigger" class="android.widget.ImageView" package="com.sec.android.app.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,509][20,795]" drawing-order="1" hint="" display-id="0"/>
+							
+              
+							<node index="1" text="" resource-id="com.sec.android.app.launcher:id/default_trigger_stroke" class="android.widget.ImageView" package="com.sec.android.app.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,509][20,795]" drawing-order="2" hint="" display-id="0"/>
+							
+            
+						</node>
+						
+          
+					</node>
+					
+        
+				</node>
+				
+      
+			</node>
+			
+    
+		</node>
+		
+  
+	</node>
+	
+  
+	<node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,87]" drawing-order="0" hint="" display-id="0">
+		
+    
+		<node index="0" text="" resource-id="com.android.systemui:id/status_bar_launch_animation_container" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,87]" drawing-order="1" hint="" display-id="0"/>
+		
+    
+		<node index="1" text="" resource-id="com.android.systemui:id/container" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,87]" drawing-order="3" hint="" display-id="0"/>
+		
+    
+		<node index="2" text="" resource-id="com.android.systemui:id/status_bar_container" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,87]" drawing-order="2" hint="" display-id="0">
+			
+      
+			<node index="0" text="" resource-id="com.android.systemui:id/status_bar" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,87]" drawing-order="1" hint="" display-id="0">
+				
+        
+				<node index="0" text="" resource-id="com.android.systemui:id/status_bar_contents" class="android.widget.RelativeLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,19][904,87]" drawing-order="2" hint="" display-id="0">
+					
+          
+					<node index="0" text="" resource-id="com.android.systemui:id/status_bar_left_container" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,19][406,87]" drawing-order="1" hint="" display-id="0">
+						
+            
+						<node index="0" text="" resource-id="com.android.systemui:id/status_bar_start_side_content" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,19][406,87]" drawing-order="1" hint="" display-id="0">
+							
+              
+							<node index="0" text="" resource-id="com.android.systemui:id/status_bar_start_side_except_heads_up" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,19][406,87]" drawing-order="2" hint="" display-id="0">
+								
+                
+								<node index="0" text="" resource-id="com.android.systemui:id/left_clock_container" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,19][125,87]" drawing-order="3" hint="" display-id="0">
+									
+                  
+									<node index="0" text="20:34" resource-id="com.android.systemui:id/clock" class="android.widget.TextView" package="com.android.systemui" content-desc="20:34" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,19][125,87]" drawing-order="1" hint="" display-id="0"/>
+									
+                
+								</node>
+								
+                
+								<node index="1" text="" resource-id="com.android.systemui:id/notification_icon_area" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[133,19][406,87]" drawing-order="5" hint="" display-id="0">
+									
+                  
+									<node index="0" text="" resource-id="com.android.systemui:id/notification_icon_area_inner" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[133,19][406,87]" drawing-order="1" hint="" display-id="0">
+										
+                    
+										<node index="0" text="" resource-id="com.android.systemui:id/notificationIcons" class="android.view.ViewGroup" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[133,19][406,87]" drawing-order="2" hint="" display-id="0"/>
+										
+                  
+									</node>
+									
+                
+								</node>
+								
+              
+							</node>
+							
+            
+						</node>
+						
+          
+					</node>
+					
+          
+					<node index="2" text="" resource-id="com.android.systemui:id/system_icon_area" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[580,19][868,87]" drawing-order="3" hint="" display-id="0">
+						
+            
+						<node index="0" text="" resource-id="com.android.systemui:id/status_bar_end_side_content" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[580,19][868,87]" drawing-order="1" hint="" display-id="0">
+							
+              
+							<node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[580,19][868,87]" drawing-order="3" hint="" display-id="0">
+								
+                
+								<node index="0" text="" resource-id="com.android.systemui:id/system_icons" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[580,19][868,87]" drawing-order="1" hint="" display-id="0">
+									
+                  
+									<node index="0" text="" resource-id="com.android.systemui:id/statusIcons" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[580,19][775,87]" drawing-order="1" hint="" display-id="0">
+										
+                    
+										<node index="0" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Báo thức" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[580,36][616,69]" drawing-order="10" hint="" display-id="0"/>
+										
+                    
+										<node index="1" text="" resource-id="com.android.systemui:id/wifi_combo" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[619,36][660,69]" drawing-order="19" hint="" display-id="0">
+											
+                      
+											<node index="0" text="" resource-id="com.android.systemui:id/wifi_group" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[619,36][660,69]" drawing-order="1" hint="" display-id="0">
+												
+                        
+												<node index="1" text="" resource-id="com.android.systemui:id/wifi_iconset" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[619,36][660,69]" drawing-order="2" hint="" display-id="0">
+													
+                          
+													<node index="0" text="" resource-id="com.android.systemui:id/wifi_activity" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[619,36][660,69]" drawing-order="2" hint="" display-id="0"/>
+													
+                          
+													<node index="1" text="" resource-id="com.android.systemui:id/wifi_signal" class="android.widget.ImageView" package="com.android.systemui" content-desc="Tín hiệu Wi-Fi đủ." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[619,36][659,69]" drawing-order="1" hint="" display-id="0"/>
+													
+                        
+												</node>
+												
+                      
+											</node>
+											
+                    
+										</node>
+										
+                    
+										<node index="2" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="VoLTE" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[660,36][697,69]" drawing-order="20" hint="" display-id="0"/>
+										
+                    
+										<node index="3" text="" resource-id="com.android.systemui:id/mobile_combo" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="Tín hiệu điện thoại ba vạch." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[697,36][732,69]" drawing-order="21" hint="" display-id="0">
+											
+                      
+											<node index="0" text="" resource-id="com.android.systemui:id/mobile_group" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[697,36][732,69]" drawing-order="1" hint="" display-id="0">
+												
+                        
+												<node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[697,36][732,69]" drawing-order="5" hint="" display-id="0">
+													
+                          
+													<node index="0" text="" resource-id="com.android.systemui:id/mobile_signal" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[697,36][732,69]" drawing-order="1" hint="" display-id="0"/>
+													
+                        
+												</node>
+												
+                      
+											</node>
+											
+                    
+										</node>
+										
+                    
+										<node index="4" text="" resource-id="com.android.systemui:id/mobile_combo" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="Bốn vạch tín hiệu điện thoại" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[732,36][767,69]" drawing-order="22" hint="" display-id="0">
+											
+                      
+											<node index="0" text="" resource-id="com.android.systemui:id/mobile_group" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[732,36][767,69]" drawing-order="1" hint="" display-id="0">
+												
+                        
+												<node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[732,36][767,69]" drawing-order="5" hint="" display-id="0">
+													
+                          
+													<node index="0" text="" resource-id="com.android.systemui:id/mobile_signal" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[732,36][767,69]" drawing-order="1" hint="" display-id="0"/>
+													
+                        
+												</node>
+												
+                      
+											</node>
+											
+                    
+										</node>
+										
+                  
+									</node>
+									
+                  
+									<node index="1" text="" resource-id="com.android.systemui:id/battery" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="Đang sạc pin, 95%." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[775,19][868,87]" drawing-order="2" hint="" display-id="0">
+										
+                    
+										<node index="0" text="95%" resource-id="com.android.systemui:id/battery_percentage_view" class="android.widget.TextView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="true" visible-to-user="true" bounds="[775,19][845,87]" drawing-order="1" hint="" display-id="0"/>
+										
+                    
+										<node index="1" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[850,37][868,69]" drawing-order="2" hint="" display-id="0"/>
+										
+                  
+									</node>
+									
+                
+								</node>
+								
+              
+							</node>
+							
+            
+						</node>
+						
+          
+					</node>
+					
+        
+				</node>
+				
+      
+			</node>
+			
+    
+		</node>
+		
+  
+	</node>
+	
+  
+	<node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,2316]" drawing-order="0" hint="" display-id="0">
+		
+    
+		<node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,2316]" drawing-order="1" hint="" display-id="0">
+			
+      
+			<node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,2316]" drawing-order="2" hint="" display-id="0">
+				
+        
+				<node index="0" text="" resource-id="" class="android.widget.RelativeLayout" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,2277]" drawing-order="1" hint="" display-id="0">
+					
+          
+					<node index="0" text="" resource-id="com.maiz.tangdoo:id/activity_mall_svga_image" class="android.widget.ImageView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,2277]" drawing-order="3" hint="" display-id="0"/>
+					
+          
+					<node index="1" text="" resource-id="" class="android.widget.LinearLayout" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,2277]" drawing-order="1" hint="" display-id="0">
+						
+            
+						<node index="0" text="" resource-id="com.maiz.tangdoo:id/activity_webview" class="android.widget.FrameLayout" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,2277]" drawing-order="2" hint="" display-id="0">
+							
+              
+							<node index="0" text="" resource-id="" class="android.webkit.WebView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,2277]" drawing-order="0" hint="" display-id="0">
+								
+                
+								<node index="0" text="" resource-id="" class="android.webkit.WebView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,2277]" drawing-order="0" hint="" display-id="0">
+									
+                  
+									<node index="0" text="" resource-id="" class="android.view.View" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,1976]" drawing-order="0" hint="" display-id="0">
+										
+                    
+										<node index="0" text="" resource-id="app" class="android.view.View" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,1976]" drawing-order="0" hint="" display-id="0">
+											
+                      
+											<node index="0" text="" resource-id="" class="android.view.View" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][904,212]" drawing-order="0" hint="" display-id="0">
+												
+                        
+												<node index="0" text="Quản lý người bán xu" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,126][904,186]" drawing-order="0" hint="" display-id="0"/>
+												
+                        
+												<node index="1" text="" resource-id="" class="android.widget.Image" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,133][89,183]" drawing-order="0" hint="" display-id="0"/>
+												
+                        
+												<node index="2" text="" resource-id="" class="android.widget.Image" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[792,118][866,194]" drawing-order="0" hint="" display-id="0"/>
+												
+                      
+											</node>
+											
+                      
+											<node index="1" text="Giao dịch tiền xu" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[84,210][357,320]" drawing-order="0" hint="" display-id="0"/>
+											
+                      
+											<node index="2" text="Quản lý khách hàng" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[525,210][819,320]" drawing-order="0" hint="" display-id="0"/>
+											
+                      
+											<node index="3" text="" resource-id="" class="android.view.View" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,354][866,1895]" drawing-order="0" hint="" display-id="0">
+												
+                        
+												<node index="0" text="" resource-id="" class="android.view.View" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,354][866,1895]" drawing-order="0" hint="" display-id="0">
+													
+                          
+													<node index="0" text="" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,223][866,357]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="1" text="Số dư giao dịch xu" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[76,393][357,441]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="2" text="Chi tiết giao dịch &gt;" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[569,399][829,438]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="3" text="99.994" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[147,467][346,572]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="4" text="Nạp Tiền Ngay" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[546,485][829,556]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="5" text="Xu khả dụng" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[76,648][454,693]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="6" text="99.994" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[76,703][454,769]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="7" text="Xu bị đóng băng" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[514,651][727,687]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="8" text="" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[721,653][766,685]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="9" text="0" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[451,703][829,769]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="10" text="Chuyển cho" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,842][866,895]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="11" text="123333333" resource-id="" class="android.widget.EditText" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[76,960][511,1000]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="12" text="Xác nhận" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[648,945][829,1015]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="13" text="Số lượng chuyển" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,1076][866,1131]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="14" text="1" resource-id="" class="android.widget.EditText" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="true" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[147,1197][585,1239]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="15" text="Chuyển đến tài khoản của họ" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,1317][866,1370]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="16" text="" resource-id="" class="android.view.View" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[76,1396][829,1588]" drawing-order="0" hint="" display-id="0">
+														
+                            
+														<node index="0" text="Tài khoản xu" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[76,1420][742,1470]" drawing-order="0" hint="" display-id="0"/>
+														
+                            
+														<node index="1" text="Coin trong tài khoản coin chỉ dùng để mua hàng, không thể dùng để giao dịch coin." resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[76,1475][742,1564]" drawing-order="0" hint="" display-id="0"/>
+														
+                          
+													</node>
+													
+                          
+													<node index="17" text="Xác nhận chuyển đổi" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,1653][866,1753]" drawing-order="0" hint="" display-id="0"/>
+													
+                          
+													<node index="18" text="Đổi xu giao dịch" resource-id="" class="android.widget.TextView" package="com.maiz.tangdoo" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[36,1795][866,1895]" drawing-order="0" hint="" display-id="0"/>
+													
+                        
+												</node>
+												
+                      
+											</node>
+											
+                    
+										</node>
+										
+                  
+									</node>
+									
+                
+								</node>
+								
+              
+							</node>
+							
+            
+						</node>
+						
+          
+					</node>
+					
+        
+				</node>
+				
+      
+			</node>
+			
+    
+		</node>
+		
+  
+	</node>
+	
+
+</hierarchy>
+
