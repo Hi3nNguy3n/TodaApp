@@ -188,9 +188,9 @@ TANDOO_DB_CONFIG = {
 
 
 def process_single_tandoo_transaction(row):
-    """Xử lý ĐÚNG 1 dòng Transaction_App (id_app='hn', Status=0): cập nhật Status=2
+    """Xử lý ĐÚNG 1 dòng Transaction_App (id_app='hn', Status=1): cập nhật Status=2
     TRƯỚC khi nạp (theo yêu cầu — đồng thời đây cũng là bước khoá, nhờ điều kiện
-    `AND Status=0` nên 2 lần quét trùng nhau sẽ không cùng nạp 1 dòng), rồi mới gọi
+    `AND Status=1` nên 2 lần quét trùng nhau sẽ không cùng nạp 1 dòng), rồi mới gọi
     tandooApp để nạp xu theo numberID. Nạp thất bại -> chuyển Status=3."""
     row_id = row.get("id")
     number_id = row.get("numberID")
@@ -198,7 +198,7 @@ def process_single_tandoo_transaction(row):
     sl = calc_hn_sl(money)
 
     claimed = execute_mysql(
-        "UPDATE Transaction_App SET Status=2 WHERE id=%s AND Status=0",
+        "UPDATE Transaction_App SET Status=2 WHERE id=%s AND Status=1",
         TANDOO_DB_CONFIG, (row_id,)
     )
     if not claimed:
@@ -221,10 +221,10 @@ def process_single_tandoo_transaction(row):
 
 
 def poll_tandoo_transactions():
-    """Quét các dòng Transaction_App (id_app='hn', Status=0) rồi nạp xu tuần tự,
+    """Quét các dòng Transaction_App (id_app='hn', Status=1) rồi nạp xu tuần tự,
     dùng chung 1 thiết bị thật với luồng ACB "hn" (được gọi tuần tự ngay trong
     main_loop, không chạy song song bằng thread nền)."""
-    query = "SELECT id, numberID, Money FROM Transaction_App WHERE id_app='hn' AND Status=0"
+    query = "SELECT id, numberID, Money FROM Transaction_App WHERE id_app='hn' AND Status=1"
     rows = query_mysql(query, TANDOO_DB_CONFIG)
     if not rows:
         return
@@ -258,10 +258,6 @@ def main_loop():
     executor = ThreadPoolExecutor(max_workers=1)
     while True:
         try:
-            # Quét tuần tự các dòng Transaction_App (id_app='hn', Status=0) rồi mới đi xu,
-            # trước khi sang vòng kiểm tra ngân hàng ACB bên dưới.
-            _, executor = _run_guarded(executor, poll_tandoo_transactions, timeout=HN_POLL_TIMEOUT, label="poll_tandoo_transactions")
-
             DB_CONFIG = {
                 "host": os.getenv("DB_HOST"),
                 "port": int(os.getenv("DB_PORT")),
@@ -296,7 +292,12 @@ def main_loop():
                         executor = ThreadPoolExecutor(max_workers=1)
                         continue
 
-            print("Kết thúc lọc giao dịch.")
+            print("Kết thúc lọc giao dịch ngân hàng.")
+
+            # Xong ngân hàng thì quét tuần tự các dòng Transaction_App (id_app='hn',
+            # Status=1) luôn, không đợi tới lần sleep(10) tiếp theo.
+            _, executor = _run_guarded(executor, poll_tandoo_transactions, timeout=HN_POLL_TIMEOUT, label="poll_tandoo_transactions")
+
             if any_rate_limited:
                 print("⏳ Có tài khoản bị rate limit, chạy lại ngay không chờ.\n")
             else:
