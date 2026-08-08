@@ -6,7 +6,16 @@ from acb_client import get_transactions as acb_get_transactions
 from tandooApp import auto_input_id, DEVICE_SERIAL
 import time
 
-HN_LAST_TIME = {}
+# DB riêng của Transaction_App (nguồn lưu/nạp xu 'hn') — khác server với
+# DB_HOST/DB_USER/... trong .env (dùng cho Agency28) nên khai trực tiếp ở đây,
+# theo đúng convention đã dùng cho NAPSUGO_DB_CONFIG trước đó.
+TANDOO_DB_CONFIG = {
+    "host": "169.58.108.141",
+    "port": 3306,
+    "user": "root",
+    "password": "Hien@123",
+    "database": "DB_Tandoo",
+}
 
 
 def calc_hn_sl(amount):
@@ -32,55 +41,46 @@ def _send_coins_via_tandoo(target_id, coin_amount):
         return False
 
 
-def _sell_one_hn_transaction(row, DB_CONFIG):
-    """Khoá (status=1 -> 4) rồi gọi tandooApp để đi xu cho ĐÚNG 1 giao dịch 'hn'.
-    Được gọi ngay từ get_acb_transactions khi vừa detect/save xong. LƯU Ý: không có
-    vòng poll nào quét lại các giao dịch status=1 nữa — nếu đi xu thất bại, giao dịch
-    revert về status=1 và sẽ NẰM YÊN đó (không tự retry), cần xử lý thủ công."""
-    match = re.search(r"\bhn\s+([A-Z0-9]+)", row.get("description", "") or "", re.IGNORECASE)
-    if not match:
-        return
-    hn_id = match.group(1)
-    sl = row.get("sl") or 0
+def save_and_sell_hn_to_tandoo(tx, sl, hn_id):
+    """Giao dịch 'hn' phát hiện từ ACB: lưu thẳng vào Transaction_App (DB_Tandoo) —
+    dùng transactionNumber của ngân hàng làm `id` (khoá chính) để chống nạp trùng khi
+    ACB trả lại cùng giao dịch ở lần poll sau (mỗi lần poll lấy 10 giao dịch gần nhất,
+    có thể trùng lặp giữa các lần). Lưu xong (Status=6) mới gọi tandooApp đi xu; nạp
+    thất bại -> chuyển Status=7. Không có vòng poll nào retry lại các dòng Status=7."""
+    tx_number = tx.get("transactionNumber")
 
-    current_time = time.time()
-    last_time = HN_LAST_TIME.get(hn_id, 0)
-    if current_time - last_time < 31:
-        print(f"⚠️ HN ID {hn_id} vừa xử lý < 30s trước, để lần poll sau.")
+    check_sql = "SELECT 1 FROM Transaction_App WHERE id = %s LIMIT 1"
+    exists = query_mysql(check_sql, TANDOO_DB_CONFIG, (tx_number,))
+    if exists is None:
+        print(f"⚠️ [Tandoo] Lỗi kết nối khi kiểm tra giao dịch #{tx_number}. Bỏ qua.")
+        return
+    if exists:
+        print(f"⚠️ [Tandoo] Giao dịch #{tx_number} đã tồn tại. Bỏ qua.")
         return
 
-    # Khoá giao dịch (status=1 -> 4) TRƯỚC khi thao tác app. Nếu DB lỗi/hết
-    # dung lượng ngay ở bước này thì KHÔNG được đi xu, tránh trường hợp đi xu xong
-    # nhưng không ghi lại được -> vòng poll sau đọc lại status=1 -> nạp trùng.
-    claimed = execute_mysql(
-        "UPDATE transactions SET status=4 WHERE transactionNumber=%s AND status=1",
-        DB_CONFIG, (row.get("transactionNumber"),)
-    )
-    if not claimed:
-        print(f"🚨 DB lỗi khi khoá giao dịch #{row.get('transactionNumber')} (HN ID {hn_id}) — KHÔNG đi xu lần này để tránh nạp trùng.")
+    insert_sql = """
+        INSERT INTO `Transaction_App`
+        (`id`, `UserName`, `Money`, `id_app`, `time`, `Status`, `IsDelete`, `numberID`, `surplus`, `ChildCommission`, `ParentCommission`)
+        VALUES (%s, %s, %s, %s, CONVERT_TZ(NOW(), '+00:00', '+07:00'), %s, 1, %s, 0, 0, 0)
+    """
+    saved = execute_mysql(insert_sql, TANDOO_DB_CONFIG, (tx_number, "admin", tx.get("amount"), "hn", 6, hn_id))
+    if not saved:
+        print(f"❌ [Tandoo] Lỗi khi lưu giao dịch #{tx_number}.")
         return
+    print(f"✅ [Tandoo] Đã lưu giao dịch #{tx_number} (numberID={hn_id}, Money={tx.get('amount')} -> {sl} xu), Status=6.")
 
     ok = _send_coins_via_tandoo(hn_id, round(sl))
-    HN_LAST_TIME[hn_id] = current_time
     if ok:
-        updated = execute_mysql(
-            "UPDATE transactions SET status=2 WHERE transactionNumber=%s",
-            DB_CONFIG, (row.get("transactionNumber"),)
-        )
-        if updated:
-            print(f"✅ Đã đi xu cho HN ID {hn_id}, cập nhật status=2 cho giao dịch #{row.get('transactionNumber')}.")
-        else:
-            print(f"🚨 CẢNH BÁO: Đã đi xu THÀNH CÔNG cho HN ID {hn_id} (giao dịch #{row.get('transactionNumber')}) nhưng KHÔNG cập nhật được status=2 do lỗi DB. Giữ status=4 (không tự nạp lại), CẦN KIỂM TRA THỦ CÔNG.")
+        print(f"✅ [Tandoo] Nạp xu thành công cho numberID={hn_id} (giao dịch #{tx_number}), giữ Status=6.")
     else:
-        # Thất bại (VD: ID không tồn tại, không kết nối được thiết bị...) -> trả lại status=1 để retry vòng sau
         reverted = execute_mysql(
-            "UPDATE transactions SET status=1 WHERE transactionNumber=%s",
-            DB_CONFIG, (row.get("transactionNumber"),)
+            "UPDATE Transaction_App SET Status=7 WHERE id=%s",
+            TANDOO_DB_CONFIG, (tx_number,)
         )
         if reverted:
-            print(f"⚠️ Đi xu thất bại cho HN ID {hn_id}, trả lại status=1 (KHÔNG có vòng poll nào tự retry — cần xử lý thủ công).")
+            print(f"❌ [Tandoo] Nạp xu thất bại cho numberID={hn_id} (giao dịch #{tx_number}), cập nhật Status=7.")
         else:
-            print(f"🚨 Đi xu thất bại cho HN ID {hn_id} và không revert được status do lỗi DB — giao dịch #{row.get('transactionNumber')} giữ status=4, CẦN KIỂM TRA THỦ CÔNG.")
+            print(f"🚨 [Tandoo] Nạp xu thất bại cho numberID={hn_id} (giao dịch #{tx_number}) và KHÔNG cập nhật được Status=7 do lỗi DB — giữ Status=6, CẦN KIỂM TRA THỦ CÔNG.")
 
 
 def CheckACB(username: str, password: str, account_no: str, rows: int = 10) -> bool:
@@ -93,13 +93,6 @@ def CheckACB(username: str, password: str, account_no: str, rows: int = 10) -> b
 
 
 def get_acb_transactions(username: str, password: str, account_no: str, rows: int = 10) -> dict:
-    DB_CONFIG = {
-        "host": os.getenv("DB_HOST"),
-        "port": int(os.getenv("DB_PORT")),
-        "user": os.getenv("DB_USER"),
-        "password": os.getenv("DB_PASSWORD"),
-        "database": 'Agency28'
-    }
     try:
         print(f"Bắt đầu lấy giao dịch ACB cho tài khoản {username}...")
         result = acb_get_transactions(username, password, account_no, rows)
@@ -112,22 +105,14 @@ def get_acb_transactions(username: str, password: str, account_no: str, rows: in
                     description = tx.get("description", "")
                     match = re.search(r"\bhn\s+([A-Z0-9]+)", description, re.IGNORECASE)
                     if match:
-                        nameType = match.group().split(" ")[0]
+                        hn_id = match.group(1)
                         sl = calc_hn_sl(tx["amount"])
                         tx["sm_code"] = match.group()
                         extracted.append(tx)
                         # Lưu DB rồi đi xu NGAY cho đúng giao dịch này, xong mới xử lý
                         # tiếp các giao dịch khác trong danh sách. Không có vòng poll
                         # nào retry lại sau, nên đây là lần duy nhất giao dịch được xử lý.
-                        if save_transaction(tx, sl=sl, nameType=nameType):
-                            _sell_one_hn_transaction(
-                                {
-                                    "transactionNumber": tx.get("transactionNumber"),
-                                    "description": tx.get("description"),
-                                    "sl": sl,
-                                },
-                                DB_CONFIG,
-                            )
+                        save_and_sell_hn_to_tandoo(tx, sl, hn_id)
             result["filtered"] = extracted
         return result
 
@@ -137,56 +122,6 @@ def get_acb_transactions(username: str, password: str, account_no: str, rows: in
     except Exception as e:
         print("❌ Lỗi không xác định khi lấy giao dịch ACB:", e)
         return {"error": str(e)}
-
-
-def save_transaction(tx, sl=0, nameType=""):
-    DB_CONFIG = {
-        "host": os.getenv("DB_HOST"),
-        "port": int(os.getenv("DB_PORT")),
-        "user": os.getenv("DB_USER"),
-        "password": os.getenv("DB_PASSWORD"),
-        "database": 'Agency28'
-    }
-    # Kiểm tra nếu transactionNumber đã tồn tại
-    check_sql = "SELECT 1 FROM transactions WHERE transactionNumber = %s LIMIT 1"
-    exists = query_mysql(check_sql, DB_CONFIG, (tx.get("transactionNumber"),))
-
-    if exists is None:
-        print(f"⚠️ Lỗi kết nối khi kiểm tra giao dịch #{tx.get('transactionNumber')}. Bỏ qua.")
-        return False
-
-    if exists:
-        print(f"⚠️ Giao dịch #{tx.get('transactionNumber')} đã tồn tại. Bỏ qua.")
-        return False
-
-    # Thực hiện INSERT nếu chưa tồn tại
-    insert_sql = """
-        INSERT IGNORE INTO transactions (
-            amount, accountName, receiverName,
-            transactionNumber, description, type, status, sl, nameType, created_at
-        )
-        VALUES (%s, %s, %s, %s, %s, %s, 1, %s, %s, CONVERT_TZ(NOW(), '+00:00', '+07:00'))
-    """
-
-    res = execute_mysql(insert_sql, DB_CONFIG, (tx.get("amount"), tx.get("accountName"), tx.get("receiverName"), tx.get("transactionNumber"), tx.get("description"), tx.get("type"), sl, nameType))
-    if res:
-        print(f"✅ Đã lưu giao dịch #{tx.get('transactionNumber')} thành công.")
-        return True
-    else:
-        print(f"❌ Lỗi khi lưu giao dịch #{tx.get('transactionNumber')}.")
-        return False
-
-
-# DB riêng của Transaction_App (nguồn nạp xu 'hn' thứ hai, độc lập với giao dịch
-# ngân hàng ACB ở trên) — khác server với DB_HOST/DB_USER/... trong .env nên khai
-# trực tiếp ở đây, theo đúng convention đã dùng cho NAPSUGO_DB_CONFIG trước đó.
-TANDOO_DB_CONFIG = {
-    "host": "169.58.108.141",
-    "port": 3306,
-    "user": "root",
-    "password": "Hien@123",
-    "database": "DB_Tandoo",
-}
 
 
 def process_single_tandoo_transaction(row):
