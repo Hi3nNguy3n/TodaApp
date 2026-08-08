@@ -26,7 +26,7 @@ def auto_input_id(target_id, coin_amount, serial=None):
         print(f"✅ Đã kết nối: {d.info.get('brand')} {d.info.get('model')}")
     except Exception as e:
         print("❌ Lỗi kết nối thiết bị:", e)
-        return
+        return False
 
     print("Đang tìm ô nhập ID...")
     # Cách 1: Tìm theo hint text (chỉ áp dụng khi app đang ở Tiếng Việt)
@@ -43,7 +43,7 @@ def auto_input_id(target_id, coin_amount, serial=None):
         time.sleep(1)  # Chờ 1 chút để app nhận dữ liệu
     else:
         print("❌ Không tìm thấy ô nhập ID trên màn hình. Hãy đảm bảo bạn đang mở đúng màn hình.")
-        return
+        return False
 
     print("Đang tìm nút Xác nhận ID...")
     confirm_btn = find_by_texts(d, CONFIRM_ID_TEXTS)
@@ -66,7 +66,7 @@ def auto_input_id(target_id, coin_amount, serial=None):
         time.sleep(1)
     else:
         print("❌ Không tìm thấy ô nhập số lượng coin (EditText).")
-        return
+        return False
 
     # Chú ý: KHÔNG d.press("back") ở đây để ẩn bàn phím — trong app này back sẽ
     # điều hướng lùi trang (thoát khỏi form) thay vì chỉ ẩn bàn phím.
@@ -97,7 +97,7 @@ def auto_input_id(target_id, coin_amount, serial=None):
                 print("✅ Đã bấm vào mục Người bán tiền xu.")
             else:
                 print("❌ Không tìm thấy mục Người bán tiền xu ở màn hình trước.")
-            return  # Kết thúc kịch bản vì ID lỗi
+            return False  # Kết thúc kịch bản vì ID lỗi
 
         print("Đang bấm nút Xác nhận chuyển đổi...")
         final_confirm_btn.click()
@@ -119,8 +119,10 @@ def auto_input_id(target_id, coin_amount, serial=None):
                 print("✅ Đã bấm Xác nhận trên popup!")
                 print("✅ Hoàn tất toàn bộ quy trình!")
                 time.sleep(1)
+                return True
             else:
                 print("⚠️ Có popup nhưng không tìm thấy nút Xác nhận trên popup.")
+                return False
         else:
             print("⚠️ KHÔNG HIỆN POPUP -> Có thể ID không tồn tại hoặc lỗi!")
             print("Đang quay lại màn hình trước (Back)...")
@@ -134,8 +136,10 @@ def auto_input_id(target_id, coin_amount, serial=None):
                 print("✅ Đã bấm vào mục Người bán tiền xu.")
             else:
                 print("❌ Không tìm thấy mục Người bán tiền xu ở màn hình trước.")
+            return False
     else:
         print("❌ Không tìm thấy nút Xác nhận chuyển đổi.")
+        return False
 
 
 if __name__ == "__main__":

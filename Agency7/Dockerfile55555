@@ -1,0 +1,19 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Khai báo môi trường để tránh warnings
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
+
+# Cài đặt các thư viện cần thiết trực tiếp (hoặc dùng COPY requirements.txt .)
+RUN pip install --no-cache-dir requests fastapi uvicorn pydantic
+
+# Chỉ copy file timo_auto.py (hoặc COPY . . nếu bạn có nhiều file phụ trợ khác)
+COPY timo_auto.py .
+
+# Mở port 8000 để truy cập API
+EXPOSE 8000
+
+# Lệnh khởi chạy server FastAPI bằng Uvicorn
+CMD ["uvicorn", "timo_auto:app", "--host", "0.0.0.0", "--port", "8000"]
