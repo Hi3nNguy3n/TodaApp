@@ -11,7 +11,9 @@ HN_LAST_TIME = {}
 
 def calc_hn_sl(amount):
     """Bậc giá quy đổi xu cho lệnh 'hn':
-    <23k: (tiền-3000)/4 | <100k: tiền/4.4 | 100k-<5m: tiền/4.334 | >=5m: tiền/4.3"""
+    <23k: (tiền-3000)/4 | <100k: tiền/4.4 | 100k-<5m: tiền/4.334 (mốc riêng: 3.120.000 = 720.000 xu) | >=5m: tiền/4.3"""
+    if amount == 3120000:
+        return 720000
     if amount < 23000:
         return round((amount - 3000) / 4)
     if amount < 100000:
