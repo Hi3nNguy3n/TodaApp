@@ -116,15 +116,18 @@ def auto_input_id(target_id, coin_amount, serial=None):
     # timeout ngắn, mỗi lần thử thất bại sẽ "treo" tới 20s, nhân 5 lần thử = tới 100s.
     # Truyền timeout=1 để mỗi lần thử thất bại nhanh, retry vẫn kịp trong tổng vài giây.
     coin_field_ok = False
-    for attempt in range(5):
+    for attempt in range(10):
         edit_texts = d(className="android.widget.EditText")
-        count = edit_texts.wait(timeout=5) and edit_texts.count
-        if not count:
-            break
-        coin_field = edit_texts[count - 1]
+        count = edit_texts.count
+        # Phải có ít nhất 2 ô (ID + số coin). Nếu chỉ thấy 1 ô thì ô coin chưa hiện:
+        # lấy "ô cuối" lúc này sẽ ghi đè số coin vào ô ID.
+        if count < 2:
+            print(f"⚠️ Chưa thấy ô nhập coin (lần {attempt + 1}), chờ thêm...")
+            time.sleep(1)
+            continue
         try:
             print(f"Đang nhập số lượng coin: {coin_amount}... (lần {attempt + 1})")
-            coin_field.set_text(str(coin_amount), timeout=1)
+            edit_texts[count - 1].set_text(str(coin_amount), timeout=1)
             coin_field_ok = True
             break
         except u2.UiObjectNotFoundError:
@@ -181,7 +184,7 @@ def auto_input_id(target_id, coin_amount, serial=None):
     # Chú ý: KHÔNG d.press("back") ở đây để ẩn bàn phím — trong app này back sẽ
     # điều hướng lùi trang (thoát khỏi form) thay vì chỉ ẩn bàn phím.
     print("Đang cuộn xuống để lộ nút 'Xác nhận chuyển đổi'...")
-    d.swipe(540, 1700, 540, 900, duration=0.3)
+    d.swipe(0.5, 0.75, 0.5, 0.4, duration=0.3)  # tọa độ theo tỷ lệ màn hình
     # time.sleep(1)
 
     print("Đang tìm nút 'Xác nhận chuyển đổi'...")
