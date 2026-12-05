@@ -58,7 +58,11 @@ def get_connection(config=None):
              return None
 
 def query_mysql(query, CONFIG=None, params=None): # CONFIG khác None -> kết nối riêng tới database đó thay vì dùng pool mặc định
-    retries = 3
+    # retries=5/delay=5s (~20s) thay vì 3/5s (~10s) trước đây: đủ persistent để tự
+    # vượt qua mất kết nối DB thoáng qua, nhưng vẫn nằm trong ngân sách timeout của
+    # _run_guarded ở getTransaction.py (ITERATION_TIMEOUT=30s, HN_POLL_TIMEOUT=60s)
+    # để không bị timeout cắt ngang giữa chừng.
+    retries = 5
     delay = 5
     for attempt in range(retries):
         conn = None
@@ -86,7 +90,8 @@ def query_mysql(query, CONFIG=None, params=None): # CONFIG khác None -> kết n
                 conn.close() # Trả kết nối về pool
 
 def execute_mysql(query, CONFIG=None, params=None): # CONFIG khác None -> kết nối riêng tới database đó thay vì dùng pool mặc định
-    retries = 3
+    # Xem ghi chú retries/delay ở query_mysql.
+    retries = 5
     delay = 5
     for attempt in range(retries):
         conn = None
